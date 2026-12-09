@@ -4,7 +4,7 @@ An interactive browser-based **Electronics Lab Breadboard Simulator** designed f
 
 ## Live Demo
 
-**[Launch Live Demo on GitHub Pages](https://rshn-23.github.io/electronics_lab_breadboard_simulator/)**[cite: 5]
+**[Launch Live Demo on GitHub Pages](https://rshn-23.github.io/electronics_lab_breadboard_simulator/)**
 
 ## Included Experiments & Modes
 
