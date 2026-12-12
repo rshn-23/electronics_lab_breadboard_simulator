@@ -1,0 +1,111 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="bgGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181b" stroke-width="1" />
+    </pattern>
+    <radialGradient id="cyanGlow" cx="78%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+    <filter id="neon" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <style>
+      .tag { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #38bdf8; letter-spacing: 1.6px; }
+      .title { font: 700 42px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #fafafa; letter-spacing: 0.5px; }
+      .sub { font: 400 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a1a1aa; letter-spacing: 1.2px; }
+      .hud { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; }
+      .flow { stroke-dasharray: 18 140; animation: current 2.2s linear infinite; }
+      .wave { stroke-dasharray: 280; stroke-dashoffset: 280; animation: scope 3.6s ease-in-out infinite; }
+      .vi { stroke-dasharray: 220; stroke-dashoffset: 220; animation: plot 3.6s ease-in-out infinite; }
+      .blink { animation: pulse 1.8s ease-in-out infinite; }
+      @keyframes current { from { stroke-dashoffset: 158; } to { stroke-dashoffset: 0; } }
+      @keyframes scope { 0% { stroke-dashoffset: 280; opacity: 0.3; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -280; opacity: 0.3; } }
+      @keyframes plot { 0% { stroke-dashoffset: 220; } 50%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 220; } }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    </style>
+  </defs>
+
+  
+  <rect width="1200" height="320" rx="16" fill="#09090b" />
+  <rect width="1200" height="320" rx="16" fill="url(#bgGrid)" />
+  <rect width="1200" height="320" rx="16" fill="url(#cyanGlow)" />
+
+  
+  <circle cx="64" cy="56" r="4.5" fill="#38bdf8" class="blink" />
+  <text x="80" y="60" class="tag">LIVE CIRCUIT ENGINE // HTML5</text>
+
+  <text x="58" y="122" class="title">Breadboard Lab</text>
+  <text x="58" y="168" class="title">Simulator</text>
+  <text x="60" y="204" class="sub">SHOCKLEY SOLVER · V–I PLOTTER · DUAL-CH CRO</text>
+
+  <rect x="58" y="236" width="112" height="28" rx="6" fill="#0f1115" stroke="#27272a" />
+  <text x="114" y="254" class="hud" fill="#38bdf8" text-anchor="middle">Vf  0.70V</text>
+
+  <rect x="182" y="236" width="120" height="28" rx="6" fill="#0f1115" stroke="#27272a" />
+  <text x="242" y="254" class="hud" fill="#f59e0b" text-anchor="middle">Id  14.2mA</text>
+
+  <rect x="314" y="236" width="134" height="28" rx="6" fill="#0f1115" stroke="#27272a" />
+  <text x="381" y="254" class="hud" fill="#34d399" text-anchor="middle">NODE: VERIFIED</text>
+
+  
+  <rect x="646" y="38" width="236" height="244" rx="12" fill="#0f1115" stroke="#27272a" />
+  <text x="664" y="62" class="hud" fill="#71717a">BREADBOARD // 400-PT</text>
+
+  
+  <line x1="664" y1="78" x2="864" y2="78" stroke="#ef4444" stroke-opacity="0.55" stroke-width="1.5" />
+  <line x1="664" y1="262" x2="864" y2="262" stroke="#3b82f6" stroke-opacity="0.55" stroke-width="1.5" />
+
+  
+  <g fill="#27272a">
+    <circle cx="680" cy="106" r="2.2" /><circle cx="712" cy="106" r="2.2" /><circle cx="744" cy="106" r="2.2" /><circle cx="776" cy="106" r="2.2" /><circle cx="808" cy="106" r="2.2" /><circle cx="840" cy="106" r="2.2" />
+    <circle cx="680" cy="134" r="2.2" /><circle cx="712" cy="134" r="2.2" /><circle cx="744" cy="134" r="2.2" /><circle cx="776" cy="134" r="2.2" /><circle cx="808" cy="134" r="2.2" /><circle cx="840" cy="134" r="2.2" />
+    <circle cx="680" cy="186" r="2.2" /><circle cx="712" cy="186" r="2.2" /><circle cx="744" cy="186" r="2.2" /><circle cx="776" cy="186" r="2.2" /><circle cx="808" cy="186" r="2.2" /><circle cx="840" cy="186" r="2.2" />
+    <circle cx="680" cy="214" r="2.2" /><circle cx="712" cy="214" r="2.2" /><circle cx="744" cy="214" r="2.2" /><circle cx="776" cy="214" r="2.2" /><circle cx="808" cy="214" r="2.2" /><circle cx="840" cy="214" r="2.2" />
+  </g>
+  
+  <rect x="664" y="152" width="200" height="16" rx="3" fill="#09090b" stroke="#18181b" />
+
+  
+  <path d="M 680 78 L 680 134 L 744 134 L 744 186 L 840 186 L 840 262" stroke="#27272a" stroke-width="2.5" fill="none" />
+  <path class="flow" filter="url(#neon)" d="M 680 78 L 680 134 L 744 134 L 744 186 L 840 186 L 840 262" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+  
+  <rect x="694" y="126" width="36" height="16" rx="4" fill="#18181b" stroke="#f59e0b" stroke-width="1.5" />
+  <line x1="704" y1="127" x2="704" y2="141" stroke="#ef4444" stroke-width="2" />
+  <line x1="712" y1="127" x2="712" y2="141" stroke="#38bdf8" stroke-width="2" />
+  <line x1="720" y1="127" x2="720" y2="141" stroke="#f59e0b" stroke-width="2" />
+
+  
+  <polygon points="780,176 780,196 800,186" fill="#38bdf8" />
+  <line x1="802" y1="176" x2="802" y2="196" stroke="#fafafa" stroke-width="2.5" />
+
+  
+  <rect x="900" y="38" width="252" height="244" rx="12" fill="#0f1115" stroke="#27272a" />
+
+  
+  <rect x="916" y="54" width="220" height="104" rx="8" fill="#09090b" stroke="#18181b" />
+  <line x1="916" y1="106" x2="1136" y2="106" stroke="#18181b" stroke-dasharray="3 4" />
+  <text x="926" y="70" class="hud" fill="#38bdf8">CH1 AC</text>
+  <text x="1126" y="70" class="hud" fill="#f59e0b" text-anchor="end">CH2 RECT</text>
+  
+  <path class="wave" filter="url(#neon)" d="M 924 106 Q 948 68, 972 106 T 1020 106 T 1068 106 T 1116 106" stroke="#38bdf8" stroke-width="1.8" fill="none" />
+  
+  <path class="wave" d="M 924 106 Q 948 74, 972 106 L 1020 106 Q 1044 74, 1068 106 L 1116 106" stroke="#f59e0b" stroke-width="1.8" fill="none" />
+
+  
+  <rect x="916" y="170" width="220" height="96" rx="8" fill="#09090b" stroke="#18181b" />
+  <text x="926" y="186" class="hud" fill="#71717a">SHOCKLEY V–I CURVE</text>
+  <line x1="934" y1="248" x2="1120" y2="248" stroke="#27272a" />
+  <line x1="950" y1="194" x2="950" y2="254" stroke="#27272a" />
+  <path class="vi" filter="url(#neon)" d="M 950 248 L 1038 248 C 1064 248, 1076 238, 1094 192" stroke="#34d399" stroke-width="2.2" fill="none" />
+  <circle cx="1058" cy="244" r="3.5" fill="#fafafa" class="blink" />
+  <text x="1066" y="236" class="hud" fill="#a1a1aa">0.7V</text>
+
+  
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="15.5" stroke="#27272a" />
+</svg>
