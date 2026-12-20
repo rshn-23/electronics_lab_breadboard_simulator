@@ -64,4 +64,4 @@ A single-file, zero-dependency HTML/SVG/Canvas electronics lab simulator (`elect
 * `autoBuildCircuit()` ties both supplies in `exp6` and `exp7` to the shared `RAIL_BOT_NEG` (`B-6` / `B-34`), so disconnecting one active rail may not trigger as a separate fault in `hasClosedPath`.
 * Transformer `verifyCircuit()` polarity checks focus on `top` to `ct`, so full-wave layouts relying mainly on `bot` can still report an open supply rail.
 * Changing `subModeSelect` updates the active sub-mode without automatically re-running `verifyCircuit()` or clearing prior `tableRows` / `graphSeries`.
-* File naming currently uses `electronics_breadboard_simulator_v2.html` alongside `v8` lab/release notes.
+
