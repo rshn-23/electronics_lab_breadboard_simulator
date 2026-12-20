@@ -20,39 +20,48 @@
 
 ---
 
-### `01 //` OVERVIEW
+# Electronics Breadboard Simulator
 
-An interactive, browser-based solderless breadboard and electronics laboratory simulator built for hands-on circuit prototyping, real-time topological verification, and waveform analysis—requiring zero installation or physical lab hardware.
+A single-file, zero-dependency HTML/SVG/Canvas electronics lab simulator (`electronics_breadboard_simulator_v2.html`) built for interactive breadboard prototyping, DC/transient circuit analysis, characteristic plotting, and real-time dual-channel oscilloscope inspection.
 
-<!-- Optional: Upload a 16:9 screenshot of a built circuit + CRO waveform to assets/demo.png and uncomment below -->
-<!-- <p align="center"><img src="./assets/demo.png" width="100%" alt="Breadboard Simulator Preview" /></p> -->
+## Features
 
----
+* **Breadboard & Wiring**
+  * 40-column solderless breadboard geometry with power rails (`T+`, `T-`, `B+`, `B-`) and terminal strips (`A–E`, `F–J`)
+  * Magnetic elastic wire routing with color selection, hover net highlighting, click/right-click unplugging, and tactile Web Audio feedback
+  * Drag-to-pan viewport, unified zoom limits (`0.6`–`2.2`) across buttons and mouse wheel, rotation (`R`), and deletion (`Delete`/`Backspace`)
+* **Components & Instruments**
+  * Power & AC sources: Regulated Power Supply (`0–30 V`), Function Generator (`sine`, `square`, `triangular`), Center-Tapped Transformer
+  * Passives & sensors: Resistor (with color bands), Decade Resistance Box, Capacitor, Inductor, Light Dependent Resistor (lamp distance + dark mode)
+  * Semiconductors: P-N Junction Diode, Zener Diode, NPN BJT (`BC107`), N-Channel JFET (`BFW10`), Op-Amp (`741`)
+  * Benchtop meters: Ammeter, Voltmeter, and Digital Storage Oscilloscope (DSO)
+* **Guided Experiments & Auto-Build**
+  * Custom Free Build plus 8 lab experiments:
+    1. V-I Characteristics of P-N Junction Diode (Forward / Reverse)
+    2. V-I Characteristics of Zener Diode (Forward / Reverse)
+    3. Zener Diode as a Voltage Regulator (Line / Load)
+    4. Half Wave and Full Wave Rectifier
+    5. Biased Clippers using P-N Junction Diode (Positive / Negative)
+    6. Common Emitter BJT Characteristics (Input / Output)
+    7. JFET Characteristics (Drain / Transfer)
+    8. Light Dependent Resistor Characteristics
+  * One-click **Auto-Build Circuit** placement and wiring for each experiment
+* **Solver & Circuit Verification**
+  * Iterative DC operating-point and transient nodal solver with energized-island checks so high-impedance meters/DSO probes do not bridge isolated nodes
+  * **Check Circuit** validation for missing apparatus, unseated breadboard pins, half-wired meters, DSO `GND`/channel wiring, open loops, and `exp6`/`exp7` common-reference rails
+* **Readings, Plotting & Digital Storage Oscilloscope**
+  * Observation table with manual recording, auto-sweep curves, interactive characteristic graphs, and CSV export
+  * 60 FPS DSO drawer featuring a 400-sample capture buffer, `AUTO`/`NORMAL`/`SINGLE` edge triggering, `AUTOSET`, `DC`/`AC`/`GND` coupling, `Y-T`/`X-Y` modes, math traces (`CH1 - CH2`, `CH1 + CH2`), and draggable voltage/time cursors
 
-### `02 //` MATHEMATICAL ENGINE
+## Usage
 
-Nonlinear semiconductor behavior is modeled using the **Shockley Diode Equation**, enabling accurate forward-bias knee voltage analysis and dynamic V–I curve plotting:
+1. Open `electronics_breadboard_simulator_v2.html` in any modern desktop browser (no build step or server required).
+2. Choose an experiment from the top dropdown and click **Auto-Build Circuit**, or place components from the left palette and wire them manually.
+3. Click **Check Circuit** to validate connections, then click **Run Simulation** to view live meters, characteristic plots, and DSO waveforms.
 
-$$I_D = I_S \left( e^{\frac{V_D}{n V_T}} - 1 \right)$$
+## Known Limitations
 
-> Where $I_D$ is the diode current, $I_S$ is the reverse saturation current, $V_D$ is the voltage across the diode, $n$ is the ideality factor, and $V_T \approx 25.85\text{ mV}$ is the thermal voltage at room temperature ($300\text{ K}$).
-
----
-
-### `03 //` SYSTEM ARCHITECTURE
-
-| Module | Specification |
-| :--- | :--- |
-| **Solderless Breadboard** | Interactive tie-point grid with real-time node mapping and circuit verification |
-| **Shockley Diode Solver** | Numerical solver for nonlinear semiconductor voltage–current response |
-| **V–I Characteristic Plotter** | Real-time graphical plotting of diode and circuit characteristics |
-| **Dual-Channel CRO** | Built-in oscilloscope interface for inspecting simultaneous input/output waveforms |
-
----
-
-### `04 //` LOCAL EXECUTION
-
-```bash
-git clone [https://github.com/rshn-23/electronics_lab_breadboard_simulator.git](https://github.com/rshn-23/electronics_lab_breadboard_simulator.git)
-cd electronics_lab_breadboard_simulator
-# Open index.html directly in any modern browser
+* `autoBuildCircuit()` ties both supplies in `exp6` and `exp7` to the shared `RAIL_BOT_NEG` (`B-6` / `B-34`), so disconnecting one active rail may not trigger as a separate fault in `hasClosedPath`.
+* Transformer `verifyCircuit()` polarity checks focus on `top` to `ct`, so full-wave layouts relying mainly on `bot` can still report an open supply rail.
+* Changing `subModeSelect` updates the active sub-mode without automatically re-running `verifyCircuit()` or clearing prior `tableRows` / `graphSeries`.
+* File naming currently uses `electronics_breadboard_simulator_v2.html` alongside `v8` lab/release notes.
