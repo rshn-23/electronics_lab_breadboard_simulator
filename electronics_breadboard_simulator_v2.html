@@ -37,7 +37,6 @@
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-    /* Top Toolbar */
     header {
       min-height: 54px; height: auto; background: var(--bg-panel); border-bottom: 1px solid var(--border);
       padding: 7px 14px; display: flex; align-items: center; justify-content: space-between;
@@ -91,10 +90,8 @@
     .color-dot:hover { transform: scale(1.18); }
     .color-dot.active { border-color: #fff; box-shadow: 0 0 0 1px #0f172a; }
 
-    /* Main Shell */
     .main-shell { display: flex; flex: 1; min-height: 0; overflow: hidden; position: relative; }
 
-    /* Left Palette */
     .sidebar-left {
       width: 248px; background: var(--bg-panel); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; flex-shrink: 0; z-index: 20;
@@ -125,7 +122,6 @@
     .palette-name { font-size: 11.5px; font-weight: 600; color: #f1f5f9; line-height: 1.2; }
     .palette-sub { font-size: 9.8px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Center Workspace */
     .workspace {
       flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column;
       background-color: #090e17;
@@ -176,7 +172,6 @@
     .zoom-btn:hover { background: #334155; color: #fff; }
     .zoom-val { font-family: var(--font-mono); font-size: 11px; padding: 0 6px; color: #cbd5e1; }
 
-    /* SVG Interactions */
     .bb-hole { cursor: crosshair; transition: fill 0.1s ease; }
     .bb-hole:hover { fill: #38bdf8 !important; stroke: #bae6fd; stroke-width: 1.4; }
     .bb-strip-highlight { fill: rgba(56, 189, 248, 0.22); stroke: rgba(56, 189, 248, 0.8); stroke-width: 1.5; pointer-events: none; }
@@ -211,7 +206,6 @@
       animation: rippleOut 0.42s ease-out forwards;
     }
 
-    /* Right Inspector Panel */
     .sidebar-right {
       width: 300px; background: var(--bg-panel); border-left: 1px solid var(--border);
       display: flex; flex-direction: column; flex-shrink: 0; z-index: 20; overflow-y: auto;
@@ -244,7 +238,6 @@
     .meter-card.amp { border-left: 3px solid var(--amber); }
     .meter-val { font-family: var(--font-mono); font-size: 14.5px; font-weight: 700; color: #f8fafc; }
 
-    /* Bottom Drawer: Readings, Characteristic Graph & Real-Life Digital Storage Oscilloscope */
     .drawer {
       height: 410px; background: #0b121e; border-top: 2px solid var(--border-light);
       display: flex; flex-direction: column; flex-shrink: 0; z-index: 25;
@@ -262,14 +255,12 @@
     }
     .drawer-tab.active { background: #1e293b; color: #38bdf8; }
 
-    /* Graph Mode Body */
     .drawer-body-graph {
       flex: 1; display: grid; grid-template-columns: 0.95fr 1.25fr; min-height: 0; overflow: hidden;
     }
     .drawer-left { border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
     .drawer-right { display: flex; flex-direction: column; min-height: 0; padding: 8px 12px; background: #070c14; position: relative; }
 
-    /* Real-Life Digital Storage Oscilloscope Front Panel Layout */
     .drawer-body-osc {
       flex: 1; display: none; grid-template-columns: 1fr 330px; min-height: 0; overflow: hidden; background: #060b12;
     }
@@ -290,7 +281,6 @@
       flex-shrink: 0;
     }
 
-    /* Right Front-Panel Controls */
     .osc-panel {
       border-left: 1px solid var(--border-light); background: #0e1624;
       padding: 8px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px;
@@ -353,7 +343,6 @@
 </head>
 <body>
 
-  <!-- ==================== TOP TOOLBAR ==================== -->
   <header>
     <div class="brand">
       <div class="brand-title">Electronics Breadboard Simulator</div>
@@ -401,10 +390,8 @@
     </div>
   </header>
 
-  <!-- ==================== MAIN SHELL ==================== -->
   <div class="main-shell">
 
-    <!-- LEFT PALETTE -->
     <aside class="sidebar-left">
       <div class="panel-header">
         <span>Component Palette</span>
@@ -413,7 +400,6 @@
       <div id="paletteList" class="palette-scroll"></div>
     </aside>
 
-    <!-- CENTER WORKSPACE -->
     <main class="workspace">
       <div class="bench-area" id="benchArea">
         <div class="floating-status">
@@ -477,7 +463,6 @@
         </svg>
       </div>
 
-      <!-- READINGS, CHARACTERISTIC GRAPH & REAL-LIFE DIGITAL STORAGE OSCILLOSCOPE DRAWER -->
       <section id="readingsDrawer" class="drawer collapsed">
         <div class="drawer-bar">
           <div style="display:flex; align-items:center; gap:10px;">
@@ -496,7 +481,6 @@
           </div>
         </div>
 
-        <!-- TAB 1: OBSERVATION TABLE & CHARACTERISTIC GRAPH -->
         <div id="drawerBodyGraph" class="drawer-body-graph">
           <div class="drawer-left">
             <div class="table-wrap">
@@ -520,7 +504,6 @@
           </div>
         </div>
 
-        <!-- TAB 2: REAL-LIFE DIGITAL STORAGE OSCILLOSCOPE -->
         <div id="drawerBodyOsc" class="drawer-body-osc">
           <div class="osc-screen-pane">
             <div class="osc-canvas-wrap">
@@ -532,7 +515,7 @@
           </div>
 
           <div class="osc-panel">
-            <!-- ACQUISITION -->
+
             <div class="osc-sec">
               <div class="osc-sec-head" style="color:#38bdf8;">
                 <span>Acquisition</span>
@@ -545,7 +528,6 @@
               </div>
             </div>
 
-            <!-- CHANNEL 1 -->
             <div class="osc-sec" style="border-left:3px solid #fbbf24;">
               <div class="osc-sec-head" style="color:#fbbf24;">
                 <span>Channel 1</span>
@@ -574,7 +556,6 @@
               </div>
             </div>
 
-            <!-- CHANNEL 2 -->
             <div class="osc-sec" style="border-left:3px solid #22d3ee;">
               <div class="osc-sec-head" style="color:#22d3ee;">
                 <span>Channel 2</span>
@@ -603,7 +584,6 @@
               </div>
             </div>
 
-            <!-- HORIZONTAL TIMEBASE -->
             <div class="osc-sec">
               <div class="osc-sec-head" style="color:#cbd5e1;">
                 <span>Horizontal Timebase</span>
@@ -626,7 +606,6 @@
               </div>
             </div>
 
-            <!-- TRIGGER -->
             <div class="osc-sec" style="border-left:3px solid #f97316;">
               <div class="osc-sec-head" style="color:#fb923c;">
                 <span>Trigger</span>
@@ -652,7 +631,6 @@
               </div>
             </div>
 
-            <!-- DISPLAY, MATH & CURSORS -->
             <div class="osc-sec">
               <div class="osc-sec-head" style="color:#c084fc;">
                 <span>Display, Math &amp; Cursors</span>
@@ -679,7 +657,6 @@
       </section>
     </main>
 
-    <!-- RIGHT INSPECTOR & LIVE METERS -->
     <aside id="rightPanel" class="sidebar-right">
       <div class="card">
         <div class="card-label"><span>Active Laboratory Setup</span></div>
@@ -722,9 +699,6 @@
   (() => {
     const SVG_NS = 'http://www.w3.org/2000/svg';
 
-    /* =====================================================================
-     *  UNIFIED BREADBOARD GEOMETRY (PITCH = 22px, 40 COLUMNS, 0px ERROR)
-     * ===================================================================== */
     const PITCH = 22;
     const BB = {
       cols: 40,
@@ -864,7 +838,7 @@
       simRunning: false,
       currentExp: 'custom',
       currentSubMode: '',
-      drawerMode: 'graph', // 'graph' | 'osc'
+      drawerMode: 'graph',
       nextId: 1,
       zoom: 1, panX: 0, panY: 0,
       lastMeterReadings: [],
@@ -877,26 +851,26 @@
         ch2On: true,
         ch1VDiv: 5,
         ch2VDiv: 5,
-        ch1Coupling: 'DC', // 'DC' | 'AC' | 'GND'
+        ch1Coupling: 'DC',
         ch2Coupling: 'DC',
-        ch1Pos: 0,         // divisions (-4 to +4)
+        ch1Pos: 0,
         ch2Pos: 0,
         timeDivMs: 0.5,
-        horizPos: 0,       // divisions (-5 to +5)
-        trigSrc: 'ch1',    // 'ch1' | 'ch2'
-        trigSlope: 'rising', // 'rising' | 'falling'
-        trigMode: 'auto',  // 'auto' | 'normal'
-        trigLevel: 0,      // Volts
-        trigStatus: 'STOP', // "TRIG'D" | 'AUTO' | 'WAIT' | 'STOP'
-        dispMode: 'YT',    // 'YT' | 'XY'
-        mathMode: 'off',   // 'off' | 'sub' | 'add'
-        cursorMode: 'off', // 'off' | 'voltage' | 'time'
-        vCur1: 0.25,       // normalized 0..1 of canvas height
+        horizPos: 0,
+        trigSrc: 'ch1',
+        trigSlope: 'rising',
+        trigMode: 'auto',
+        trigLevel: 0,
+        trigStatus: 'STOP',
+        dispMode: 'YT',
+        mathMode: 'off',
+        cursorMode: 'off',
+        vCur1: 0.25,
         vCur2: 0.75,
-        tCur1: 0.30,       // normalized 0..1 of canvas width
+        tCur1: 0.30,
         tCur2: 0.70,
         draggingCursor: null,
-        // High-res buffer (400 samples spanning 2.5x screen width)
+
         rawCh1: [],
         rawCh2: [],
         lastTrigCh1: [],
@@ -976,9 +950,6 @@
       showToast._t = setTimeout(() => { box.innerHTML = ''; }, 2600);
     }
 
-    /* =====================================================================
-     *  WEB AUDIO API TACTILE FEEDBACK
-     * ===================================================================== */
     let audioCtx = null;
     function playSound(type) {
       if (!state.soundEnabled) return;
@@ -1014,9 +985,6 @@
       setTimeout(() => c.remove(), 450);
     }
 
-    /* =====================================================================
-     *  EXACT INTEGER-PITCH PIN DEFINITIONS
-     * ===================================================================== */
     function getLocalPins(comp) {
       switch (comp.type) {
         case 'rps':
@@ -1092,9 +1060,6 @@
       return { x: comp.x + dx, y: comp.y + dy };
     }
 
-    /* =====================================================================
-     *  EXACT BREADBOARD SNAPPING
-     * ===================================================================== */
     function findNearestHole(x, y, maxDist = 26) {
       let best = null, bestD = maxDist;
       for (const h of HOLES_LIST) {
@@ -1126,9 +1091,6 @@
       return { x: snappedX, y: snappedY, seatedHoles: seated };
     }
 
-    /* =====================================================================
-     *  RENDER BREADBOARD
-     * ===================================================================== */
     function renderBreadboard() {
       breadboardLayer.innerHTML = '';
 
@@ -1211,9 +1173,6 @@
       }
     }
 
-    /* =====================================================================
-     *  PALETTE & COMPONENT PLACEMENT
-     * ===================================================================== */
     function renderPalette() {
       const list = document.getElementById('paletteList');
       list.innerHTML = '';
@@ -1267,9 +1226,6 @@
       return addComponent(type, h.x - off.dx, h.y - off.dy, overrides);
     }
 
-    /* =====================================================================
-     *  HIGH-VISIBILITY COMPONENT & 3D BANANA-JACK RENDERING
-     * ===================================================================== */
     function buildMiniWavePath(data, vDiv, posDiv, x0, y0, w, h) {
       if (!data || !data.length) return `M ${x0} ${y0 + h / 2} L ${x0 + w} ${y0 + h / 2}`;
       const midY = y0 + h / 2;
@@ -1336,11 +1292,11 @@
         sub.textContent = comp.range; b.appendChild(sub);
       } else if (comp.type === 'cro') {
         b.appendChild(createSvgEl('rect', { x: -86, y: -46, width: 172, height: 94, rx: 11, fill: 'url(#chassisGrad)', stroke: '#38bdf8', 'stroke-width': 2.2, filter: 'url(#shadowSoft)' }));
-        // Live mini oscilloscope screen
+
         b.appendChild(createSvgEl('rect', { x: -74, y: -36, width: 148, height: 48, rx: 5, fill: '#030e12', stroke: '#0f766e', 'stroke-width': 1.2 }));
         b.appendChild(createSvgEl('line', { x1: -74, y1: -12, x2: 74, y2: -12, stroke: 'rgba(45,212,191,0.22)', 'stroke-width': 0.8 }));
         b.appendChild(createSvgEl('line', { x1: 0, y1: -36, x2: 0, y2: 12, stroke: 'rgba(45,212,191,0.22)', 'stroke-width': 0.8 }));
-        // Live mini traces (updated at 60fps by IDs)
+
         b.appendChild(createSvgEl('path', {
           id: `miniCh1_${comp.id}`,
           d: state.simRunning && state.osc.ch1Connected && state.osc.ch1On ? buildMiniWavePath(state.osc.displayCh1, state.osc.ch1VDiv, state.osc.ch1Pos, -72, -34, 144, 44) : '',
@@ -1351,7 +1307,7 @@
           d: state.simRunning && state.osc.ch2Connected && state.osc.ch2On ? buildMiniWavePath(state.osc.displayCh2, state.osc.ch2VDiv, state.osc.ch2Pos, -72, -34, 144, 44) : '',
           fill: 'none', stroke: '#22d3ee', 'stroke-width': 1.7
         }));
-        // RUN/STOP LED indicator
+
         const ledCol = (state.simRunning && state.osc.running) ? '#10b981' : '#ef4444';
         b.appendChild(createSvgEl('circle', { id: `miniLed_${comp.id}`, cx: 68, cy: -30, r: 3.5, fill: ledCol }));
         const btnG = createSvgEl('g', { class: 'cro-open-btn' });
@@ -1590,9 +1546,6 @@
       });
     }
 
-    /* =====================================================================
-     *  MAGNETIC ELASTIC WIRING
-     * ===================================================================== */
     function resolveEndpointPos(ep) {
       if (ep.kind === 'hole') {
         const h = HOLES[ep.holeId];
@@ -1738,7 +1691,6 @@
       }
     });
 
-    // Smooth Drag-to-Pan on Empty Canvas Background & Mouse-Wheel Zoom
     canvasSvg.addEventListener('pointerdown', e => {
       if (e.button !== 0 && e.button !== 1) return;
       if (state.activeWireStart && e.button === 0) return;
@@ -1780,9 +1732,6 @@
       applyViewportTransform();
     }, { passive: false });
 
-    /* =====================================================================
-     *  COMPONENT INSPECTOR
-     * ===================================================================== */
     function renderInspector() {
       const comp = state.components.find(c => c.id === state.selectedCompId);
       if (!comp) {
@@ -1976,9 +1925,6 @@
       showToast('Component deleted');
     }
 
-    /* =====================================================================
-     *  UNIFIED NODE-GRAPH BUILDER & TRANSIENT / DC MNA SOLVER
-     * ===================================================================== */
     function isPinWired(compId, pinId) {
       return state.wires.some(w =>
         (w.from.kind === 'pin' && w.from.compId === compId && w.from.pinId === pinId) ||
@@ -2000,8 +1946,6 @@
       const epKey = ep => ep.kind === 'hole' ? `H:${ep.holeId}` : `P:${ep.compId}:${ep.pinId}`;
       state.wires.forEach(w => union(epKey(w.from), epKey(w.to)));
 
-      // Deterministic reference ground priority:
-      // 1. Wired RPS neg, 2. Wired FG gnd, 3. Wired Transformer CT, 4. Wired CRO gnd, 5. Fallback
       let gndNode = null;
       const wiredRps = state.components.find(c => c.type === 'rps' && isPinWired(c.id, 'neg'));
       const wiredFg = state.components.find(c => c.type === 'fg' && isPinWired(c.id, 'gnd'));
@@ -2065,7 +2009,7 @@
         } else if (c.type === 'ammeter') {
           if (isPinWired(c.id, 'pos') && isPinWired(c.id, 'neg')) link(n('pos'), n('neg'));
         } else if (c.type === 'voltmeter' || c.type === 'cro') {
-          // High-impedance instruments do not bridge energized islands
+
         } else {
           const pins = getLocalPins(c);
           for (let i = 0; i < pins.length; i++) {
@@ -2174,7 +2118,7 @@
               stampG(n('p1'), n('p2'), 1 / 0.5);
             }
           } else if (c.type === 'ammeter') {
-            // Only stamp the 0.1 Ω shunt when BOTH '+' and '−' leads are wired
+
             if (isPinWired(c.id, 'pos') && isPinWired(c.id, 'neg')) {
               stampG(n('pos'), n('neg'), 1 / 0.1);
             }
@@ -2198,7 +2142,7 @@
             const vbe = getV(n('b')) - getV(n('e'));
             const vce = getV(n('c')) - getV(n('e'));
             if (vbe >= 0.6) {
-              // Forward-biased Base-Emitter junction + beta-scaled active/saturation Collector current
+
               stampSrc(n('b'), n('e'), 0.68, 1200);
               const ib = Math.max(0, (vbe - 0.68) / 1200);
               const satFactor = vce <= 0 ? 0 : Math.min(1, vce / 0.3);
@@ -2206,7 +2150,7 @@
               stampI(n('e'), n('c'), ic);
               stampG(n('c'), n('e'), vce < 0.3 && vce > 0 ? 1 / 120 : 1 / 30000);
             } else {
-              // Cutoff / floating base: high-impedance leakage keeps node stable without false conduction
+
               stampG(n('b'), n('e'), 1e-7);
               stampG(n('c'), n('e'), 1e-7);
             }
@@ -2215,7 +2159,7 @@
             const vds = getV(n('d')) - getV(n('s'));
             const vp = c.vp || -4;
             const idss = (c.idss || 10) * 1e-3;
-            // High-impedance reverse-biased Gate-Source junction (or forward diode if Vgs > 0.65V)
+
             if (vgs > 0.65) stampSrc(n('g'), n('s'), 0.68, 500);
             else stampG(n('g'), n('s'), 1e-7);
 
@@ -2237,7 +2181,6 @@
           }
         });
 
-        // Tiny conductance-to-ground prevents singular matrix on floating islands
         for (let i = 0; i < N; i++) G[i][i] += 1e-12;
         const Vnew = gaussianSolve(G, I);
         let maxDelta = 0;
@@ -2290,11 +2233,8 @@
       return x;
     }
 
-    /* =====================================================================
-     *  RUN DC METERS + HIGH-RES TRANSIENT BUFFER FOR DIGITAL STORAGE OSCILLOSCOPE
-     * ===================================================================== */
     const OSC_SCREEN_SAMPLES = 160;
-    const OSC_BUFFER_SAMPLES = 400; // 2.5x screen width for seamless trigger & horizontal pan
+    const OSC_BUFFER_SAMPLES = 400;
 
     function applyCoupling(arr, coupling) {
       if (!arr || !arr.length) return [];
@@ -2314,7 +2254,6 @@
       const getV = (V, root) => (root === gndNode ? 0 : (V[nodeIdx.get(root)] || 0));
       const energizedRoots = computeEnergizedRoots(graph);
 
-      // 1. DC Operating Point for Ammeters & Voltmeters (Strict Two-Lead + Energized Island Check)
       const Vdc = solveCircuitStep(graph, 0, 0, null, new Map(), new Map(), false);
       const meters = state.components.filter(c => c.type === 'ammeter' || c.type === 'voltmeter');
       state.lastMeterReadings = [];
@@ -2376,7 +2315,6 @@
         meterReadingsContent.innerHTML = html;
       }
 
-      // 2. High-Resolution 400-Sample Transient Acquisition Buffer for Digital Storage Oscilloscope
       const cro = state.components.find(c => c.type === 'cro');
       if (cro) {
         const gndConn = isPinWired(cro.id, 'gnd');
@@ -2483,7 +2421,6 @@
       const maxStart = Math.max(0, OSC_BUFFER_SAMPLES - OSC_SCREEN_SAMPLES);
       const horizShift = Math.round((osc.horizPos / 10) * OSC_SCREEN_SAMPLES);
 
-      // Search for a Rising or Falling edge in the safe center window of the buffer
       let trigIdx = -1;
       if (trigConnected && trigArr.length >= OSC_BUFFER_SAMPLES) {
         const searchStart = Math.max(1, halfWin);
@@ -2523,7 +2460,7 @@
           osc.displayCh2 = osc.lastTrigCh2.slice();
         }
       } else {
-        // Untriggered Auto mode: smoothly roll waveform horizontally
+
         osc.trigStatus = 'AUTO';
         const span = Math.max(1, maxStart);
         osc.rollPhase = (osc.rollPhase + (dtMs || 16) * 0.08) % span;
@@ -2535,9 +2472,6 @@
       updateTrigBadgeUI();
     }
 
-    /* =====================================================================
-     *  CHECK CIRCUIT (TRUE GRAPH-CONTINUITY VERIFICATION)
-     * ===================================================================== */
     function verifyCircuit() {
       verifyCard.style.display = 'block';
       const exp = state.currentExp;
@@ -2573,7 +2507,6 @@
       const cfg = reqMap[exp];
       const issues = [];
 
-      // (a) Required apparatus present
       const present = new Set(state.components.map(c => c.type));
       const missing = cfg.req.filter(t => !present.has(t));
       if (missing.length) issues.push(`Missing apparatus: ${missing.join(', ').toUpperCase()}`);
@@ -2582,7 +2515,6 @@
         if (rpsCount < cfg.minRps) issues.push(`Requires ${cfg.minRps} Regulated Power Supplies (${rpsCount} placed)`);
       }
 
-      // (b) Every breadboard component has ALL pins seated
       const unseated = state.components.filter(c =>
         !BENCH_TYPES.has(c.type) && Object.keys(c.seatedHoles || {}).length < getLocalPins(c).length
       );
@@ -2590,7 +2522,6 @@
         issues.push(`${unseated.length} breadboard component(s) not fully snapped into holes`);
       }
 
-      // (c) All placed meters have both leads wired (and CRO has GND + at least one probe)
       const halfMeters = state.components.filter(c =>
         (c.type === 'ammeter' || c.type === 'voltmeter') && (!isPinWired(c.id, 'pos') || !isPinWired(c.id, 'neg'))
       );
@@ -2602,7 +2533,6 @@
         issues.push('Oscilloscope requires GND and at least one channel probe (CH1 or CH2) connected');
       }
 
-      // (d) Build node graph ONCE and compute energized roots & DUT status BEFORE loop checks
       const graph = buildNodeGraph();
       const { find } = graph;
       const energizedRoots = computeEnergizedRoots(graph);
@@ -2611,7 +2541,6 @@
         getLocalPins(c).some(p => energizedRoots.has(find(`P:${c.id}:${p.id}`)))
       );
 
-      // Verify every terminal of the DUT shares its electrical net with at least one wire or other component pin
       const netTouchCount = new Map();
       const bumpNet = root => netTouchCount.set(root, (netTouchCount.get(root) || 0) + 1);
       state.components.forEach(c => {
@@ -2637,7 +2566,6 @@
         issues.push(`Floating terminal(s): ${floatingDutPins.join(', ')}`);
       }
 
-      // (e) Single BFS adjacency graph to verify closed loop for EVERY placed active source (catches disconnected VCC / VDD rails)
       const activeSources = state.components.filter(c => ['rps', 'fg', 'transformer'].includes(c.type));
       const adj = new Map();
       const link = (a, b) => {
@@ -2688,7 +2616,6 @@
         }
       }
 
-      // (f) For dual-supply transistor/JFET circuits (exp6/exp7), verify Emitter/Source shares a common reference rail with both supplies
       if ((exp === 'exp6' || exp === 'exp7') && activeSources.length >= 2) {
         const refComp = state.components.find(c => c.type === (exp === 'exp6' ? 'bjt' : 'jfet'));
         if (refComp) {
@@ -2764,9 +2691,6 @@
       oscMetricsBar.innerHTML = parts.join('<span style="color:#475569;">|</span>');
     }
 
-    /* =====================================================================
-     *  AUTHENTIC PHOSPHOR DIGITAL STORAGE OSCILLOSCOPE RENDERER (60 FPS)
-     * ===================================================================== */
     function drawOscilloscope(timeNow = 0) {
       const wrap = oscCanvas.parentElement;
       const dpr = window.devicePixelRatio || 1;
@@ -2785,11 +2709,9 @@
       const cx = padL + gw / 2, cy = padT + gh / 2;
       const divX = gw / 10, divY = gh / 8;
 
-      // Deep dark phosphor screen
       ctx.fillStyle = '#030e12';
       ctx.fillRect(0, 0, w, h);
 
-      // 10x8 Major Graticule
       ctx.strokeStyle = 'rgba(45, 212, 191, 0.16)';
       ctx.lineWidth = 1;
       for (let i = 0; i <= 10; i++) {
@@ -2801,7 +2723,6 @@
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + gw, y); ctx.stroke();
       }
 
-      // Center Axes + Minor Subdivision Ticks (5 per major division)
       ctx.strokeStyle = 'rgba(45, 212, 191, 0.42)';
       ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(padL + gw, cy); ctx.stroke();
@@ -2818,17 +2739,15 @@
         ctx.beginPath(); ctx.moveTo(cx - 3, y); ctx.lineTo(cx + 3, y); ctx.stroke();
       }
 
-      // Subtle live acquisition shimmer when running & triggered
       const shimmer = (state.simRunning && osc.running) ? (Math.sin(timeNow * 0.04) * 0.008) : 0;
 
-      // Clip traces to graticule area
       ctx.save();
       ctx.beginPath();
       ctx.rect(padL, padT, gw, gh);
       ctx.clip();
 
       if (osc.dispMode === 'XY') {
-        // X-Y Lissajous / Transfer Curve Mode
+
         if (osc.ch1Connected && osc.ch2Connected && osc.displayCh1.length) {
           ctx.strokeStyle = '#34d399';
           ctx.shadowColor = '#10b981';
@@ -2856,7 +2775,7 @@
         ctx.fillStyle = '#22d3ee';
         ctx.fillText('Y: CH2 (Vo)', cx + 6, padT + 12);
       } else {
-        // Y-T Time Domain Mode
+
         const plotTrace = (data, vDiv, posDiv, color, glow, connected) => {
           ctx.strokeStyle = color;
           ctx.shadowColor = glow;
@@ -2879,13 +2798,11 @@
         if (osc.ch1On) plotTrace(osc.displayCh1, osc.ch1VDiv, osc.ch1Pos, '#fbbf24', 'rgba(251,191,36,0.75)', osc.ch1Connected);
         if (osc.ch2On) plotTrace(osc.displayCh2, osc.ch2VDiv, osc.ch2Pos, '#22d3ee', 'rgba(34,211,238,0.75)', osc.ch2Connected);
 
-        // Math Trace (CH1 - CH2 or CH1 + CH2)
         if (osc.mathMode !== 'off' && osc.displayCh1.length && osc.displayCh2.length) {
           const mathArr = osc.displayCh1.map((v1, i) => osc.mathMode === 'sub' ? (v1 - (osc.displayCh2[i] || 0)) : (v1 + (osc.displayCh2[i] || 0)));
           plotTrace(mathArr, osc.ch1VDiv, 0, '#c084fc', 'rgba(192,132,252,0.75)', true);
         }
 
-        // Trigger Level Dashed Line
         const trigVDiv = osc.trigSrc === 'ch1' ? osc.ch1VDiv : osc.ch2VDiv;
         const trigPos = osc.trigSrc === 'ch1' ? osc.ch1Pos : osc.ch2Pos;
         const trigY = cy - ((osc.trigLevel / trigVDiv) + trigPos) * divY;
@@ -2898,7 +2815,6 @@
         }
       }
 
-      // Interactive Draggable Cursors
       if (osc.cursorMode === 'voltage') {
         const y1 = padT + osc.vCur1 * gh;
         const y2 = padT + osc.vCur2 * gh;
@@ -2938,7 +2854,6 @@
 
       ctx.restore();
 
-      // Left-edge Ground Reference Markers (1▸, 2▸)
       ctx.font = 'bold 10px monospace';
       if (osc.ch1On) {
         const y1 = Math.max(padT, Math.min(padT + gh, cy - osc.ch1Pos * divY));
@@ -2951,19 +2866,16 @@
         ctx.fillText('2▸', 4, y2 + 3.5);
       }
 
-      // Top Horizontal Trigger Position Marker (▼)
       const hMarkerX = Math.max(padL, Math.min(padL + gw, cx + osc.horizPos * divX));
       ctx.fillStyle = '#f97316';
       ctx.fillText('▼', hMarkerX - 4, padT - 4);
 
-      // Right-edge Trigger Level Marker (T◂)
       const trigVDiv = osc.trigSrc === 'ch1' ? osc.ch1VDiv : osc.ch2VDiv;
       const trigPos = osc.trigSrc === 'ch1' ? osc.ch1Pos : osc.ch2Pos;
       const trigY = Math.max(padT, Math.min(padT + gh, cy - ((osc.trigLevel / trigVDiv) + trigPos) * divY));
       ctx.fillStyle = '#fb923c';
       ctx.fillText('◂T', padL + gw + 2, trigY + 3.5);
 
-      // Top OSD Status Strip
       ctx.font = 'bold 10.5px monospace';
       const stCol = osc.trigStatus === "TRIG'D" ? '#34d399' : (osc.trigStatus === 'AUTO' ? '#fbbf24' : (osc.trigStatus === 'WAIT' ? '#facc15' : '#f43f5e'));
       ctx.fillStyle = stCol;
@@ -2973,7 +2885,6 @@
       ctx.fillStyle = '#fb923c';
       ctx.fillText(`Trig: ${osc.trigSrc.toUpperCase()} ${osc.trigSlope === 'rising' ? '↗' : '↘'} ${osc.trigLevel.toFixed(1)}V`, w - 185, 14);
 
-      // Bottom OSD Status Strip
       const ch1Osd = (state.currentExp === 'exp4' || state.currentExp === 'exp5') ? 'CH1(Vi)' : 'CH1';
       const ch2Osd = state.currentExp === 'exp4' ? 'CH2(Vo·RL)' : (state.currentExp === 'exp5' ? 'CH2(Vo)' : 'CH2');
       ctx.fillStyle = osc.ch1On ? '#fbbf24' : '#475569';
@@ -2988,7 +2899,6 @@
       ctx.fillText(`Mode: ${osc.dispMode}`, w - 85, h - 6);
     }
 
-    // Interactive Cursor Dragging on Oscilloscope Canvas
     oscCanvas.addEventListener('pointerdown', e => {
       if (state.osc.cursorMode === 'off') return;
       const r = oscCanvas.getBoundingClientRect();
@@ -3017,7 +2927,6 @@
     });
     window.addEventListener('pointerup', () => { state.osc.draggingCursor = null; });
 
-    // Continuous 60 FPS Acquisition & Render Loop
     let lastRafTime = performance.now();
     function oscAnimationLoop(now) {
       const dtMs = Math.min(50, now - lastRafTime);
@@ -3052,7 +2961,6 @@
       document.getElementById('oscDispMode').value = 'YT';
       syncRunStopButtonUI();
 
-      // Detect primary source frequency for ~2.5 cycles across 10 divisions
       const fg = state.components.find(c => c.type === 'fg');
       const tr = state.components.find(c => c.type === 'transformer');
       const freq = fg ? (fg.frequency || 1000) : (tr ? 50 : 1000);
@@ -3109,9 +3017,6 @@
       }
     }
 
-    /* =====================================================================
-     *  ONE-CLICK AUTO-BUILD
-     * ===================================================================== */
     function autoBuildCircuit() {
       const exp = state.currentExp;
       const sub = state.currentSubMode;
@@ -3289,9 +3194,6 @@
       showToast(`Auto-built ${EXPERIMENTS[exp].title}`);
     }
 
-    /* =====================================================================
-     *  OBSERVATION TABLE, AUTO-SWEEP & CHARACTERISTIC GRAPHING
-     * ===================================================================== */
     function renderTable() {
       const cfg = EXPERIMENTS[state.currentExp];
       document.getElementById('obsHead').innerHTML = `<tr>${cfg.columns.map(c => `<th>${c}</th>`).join('')}</tr>`;
@@ -3596,9 +3498,6 @@
       graphTooltip.style.display = 'none';
     });
 
-    /* =====================================================================
-     *  UI EVENT LISTENERS
-     * ===================================================================== */
     function onExperimentChange() {
       const exp = expSelect.value;
       state.currentExp = exp;
@@ -3663,7 +3562,6 @@
     document.getElementById('tabGraph').addEventListener('click', () => setDrawerMode('graph'));
     document.getElementById('tabOsc').addEventListener('click', () => setDrawerMode('osc'));
 
-    // Digital Storage Oscilloscope Front-Panel Controls
     document.getElementById('btnOscRunStop').addEventListener('click', () => {
       state.osc.running = !state.osc.running;
       state.osc.singleArmed = false;
