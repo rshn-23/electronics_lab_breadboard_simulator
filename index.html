@@ -1556,11 +1556,20 @@
     }
 
     function makeCurvePath(p1, p2) {
-      const dx = p2.x - p1.x, dy = p2.y - p1.y;
-      const sag = Math.min(48, Math.hypot(dx, dy) * 0.22);
-      return `M ${p1.x} ${p1.y} C ${p1.x + dx * 0.25} ${p1.y + sag}, ${p1.x + dx * 0.75} ${p2.y + sag}, ${p2.x} ${p2.y}`;
-    }
+  const dx = p2.x - p1.x;
+  const dy = p2.y - p1.y;
+  const dist = Math.hypot(dx, dy);
 
+  if (Math.abs(dx) < 18 && Math.abs(dy) > 18) {
+    const bow = Math.min(54, Math.max(22, Math.abs(dy) * 0.25));
+    const side = p1.x > 800 ? -bow : bow;
+    const midY = (p1.y + p2.y) * 0.5;
+    return `M ${p1.x} ${p1.y} Q ${p1.x + side} ${midY}, ${p2.x} ${p2.y}`;
+  }
+
+  const sag = Math.min(48, dist * 0.22);
+  return `M ${p1.x} ${p1.y} C ${p1.x + dx * 0.25} ${p1.y + sag}, ${p1.x + dx * 0.75} ${p2.y + sag}, ${p2.x} ${p2.y}`;
+}
     function renderWires() {
       wiresLayer.innerHTML = '';
       state.wires.forEach(w => {
