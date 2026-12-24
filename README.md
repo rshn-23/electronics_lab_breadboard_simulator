@@ -20,6 +20,11 @@
 
 ---
 
+## Faculty Feedback
+> "I had a chance to look at the Electronics Lab Breadboard Simulator, and I found it very useful for students to learn circuit fundamentals and prepare for lab sessions. It helps them understand connections and practice safely before handling hardware."
+> — **Dr. Ramya Vijay**, Department of ECE, SASTRA Deemed University
+
+
 # Electronics Breadboard Simulator
 
 A single-file, zero-dependency HTML/SVG/Canvas electronics lab simulator (`electronics_breadboard_simulator_v2.html`) built for interactive breadboard prototyping, DC/transient circuit analysis, characteristic plotting, and real-time dual-channel oscilloscope inspection.
