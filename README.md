@@ -61,8 +61,9 @@ A single-file, zero-dependency HTML/SVG/Canvas electronics lab simulator (`elect
 ## Usage
 
 1. Open `electronics_breadboard_simulator_v2.html` in any modern desktop browser (no build step or server required).
-2. Choose an experiment from the top dropdown and click **Auto-Build Circuit**, or place components from the left palette and wire them manually.
-3. Click **Check Circuit** to validate connections, then click **Run Simulation** to view live meters, characteristic plots, and DSO waveforms.
+2. Active open source project
+3. Choose an experiment from the top dropdown and click **Auto-Build Circuit**, or place components from the left palette and wire them manually.
+4. Click **Check Circuit** to validate connections, then click **Run Simulation** to view live meters, characteristic plots, and DSO waveforms.
 
 ## Known Limitations
 
